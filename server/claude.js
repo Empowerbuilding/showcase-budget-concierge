@@ -1,7 +1,6 @@
-// claude.js — powered by Anthropic Claude
+// claude.js — powered by Gemini (see server/gemini.js)
 
-import Anthropic from "@anthropic-ai/sdk";
-const client = new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY });
+import { geminiChat } from "./gemini.js";
 
 const FENCE = "```";
 
@@ -129,12 +128,6 @@ export async function chat(history) {
     content: m.content,
   }));
 
-  const response = await client.messages.create({
-    model: "claude-opus-4-5",
-    max_tokens: 1500,
-    system: SYSTEM_PROMPT,
-    messages,
-  });
-
-  return response.content[0].text;
+  // Gemini via OpenAI-compat endpoint — model + key via env (see server/gemini.js).
+  return geminiChat({ system: SYSTEM_PROMPT, messages, maxTokens: 1500 });
 }
