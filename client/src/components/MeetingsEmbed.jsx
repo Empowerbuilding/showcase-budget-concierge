@@ -47,7 +47,9 @@ const s = {
   },
 };
 
-const BOOKING_URL = "https://crm.showcasebuilders.com/book/30-minute-consultation";
+// The consult link hosted by Aubry Fulgham's calendar (Showcase CRM meeting type "consultation",
+// made 12/29/26). Ryan's own link (30-minute-consultation) and his booked consults are unchanged.
+const BOOKING_URL = "https://crm.showcasebuilders.com/book/consultation";
 
 // The booking page is on another domain: it cannot read this page's cookies or the stored click,
 // so the click is handed over in the address (the booking page reads the same names).
