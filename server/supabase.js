@@ -26,7 +26,7 @@ export async function writeLead({ firstName, lastName, email, phone }) {
  * This triggers the full pipeline: Trestle + Attom enrichment,
  * lead scoring, Facebook events, activity log.
  */
-export async function writeShowcaseCrmLead({ sessionData, budget }) {
+export async function writeShowcaseCrmLead({ sessionData, budget, tracking }) {
   const sd = sessionData || {};
   const site     = sd.site_conditions || {};
   const terrain  = sd.site_terrain    || {};
@@ -69,6 +69,8 @@ export async function writeShowcaseCrmLead({ sessionData, budget }) {
         email:      sd.email      || '',
         phone:      sd.phone      || null,
         source:     'design_concierge',
+        // Click id, Meta cookies, campaign, and the visitor's own address and browser
+        ...(tracking || {}),
         metadata:   { notes },
       }),
     });

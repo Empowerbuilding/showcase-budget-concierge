@@ -1,4 +1,5 @@
-import React from "react";
+import React, { useMemo } from "react";
+import { getTracking } from "../tracking.js";
 
 const s = {
   wrap: {
@@ -46,14 +47,27 @@ const s = {
   },
 };
 
-// Update BOOKING_URL to your actual Calendly / HubSpot / etc. booking link
-const BOOKING_URL = "https://crm.showcasebuilders.com/book/30-minute-consultation?embed=true";
+const BOOKING_URL = "https://crm.showcasebuilders.com/book/30-minute-consultation";
+
+// The booking page is on another domain: it cannot read this page's cookies or the stored click,
+// so the click is handed over in the address (the booking page reads the same names).
+const PASSTHROUGH = ["fbclid", "fbc", "fbp", "utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"];
+
+function bookingAddress() {
+  const query = new URLSearchParams({ embed: "true" });
+  const tracking = getTracking();
+  for (const key of PASSTHROUGH) {
+    if (tracking[key]) query.set(key, tracking[key]);
+  }
+  return `${BOOKING_URL}?${query}`;
+}
 
 export default function MeetingsEmbed() {
+  const src = useMemo(() => bookingAddress(), []);
   return (
     <div style={s.wrap}>
       <iframe
-        src={BOOKING_URL}
+        src={src}
         style={s.iframe}
         title="Book a Design Review with Showcase Builders"
         loading="lazy"

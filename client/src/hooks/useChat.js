@@ -1,4 +1,5 @@
 import { useState, useRef, useCallback } from "react";
+import { getTracking } from "../tracking.js";
 
 function generateId() {
   return "s_" + Math.random().toString(36).slice(2, 11) + Date.now().toString(36);
@@ -25,10 +26,11 @@ export function useChat() {
       // Fire complete endpoint to get budget
       setActiveComponent(null);
       try {
+        // The click that brought the visitor (fbclid, utm_*) and the Meta cookies go with the lead
         const res = await fetch("/api/complete", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ sessionId: sessionId.current, sessionData: data.sessionData }),
+          body: JSON.stringify({ sessionId: sessionId.current, sessionData: data.sessionData, tracking: getTracking() }),
         });
         const result = await res.json();
         if (result.budget) {

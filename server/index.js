@@ -8,6 +8,7 @@ import { chat } from "./claude.js";
 import { writeBudgetSession, writeLead, writeShowcaseCrmLead } from "./supabase.js";
 import { calculateBudget } from "./budget.js";
 import { sendBudgetEmail } from "./email.js";
+import { leadTracking } from "./tracking.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const app = express();
@@ -129,7 +130,7 @@ app.post("/api/chat", async (req, res) => {
 // ── Complete endpoint — save session ────────────────────────────────────────
 app.post("/api/complete", async (req, res) => {
   try {
-    const { sessionId, sessionData: clientSessionData } = req.body;
+    const { sessionId, sessionData: clientSessionData, tracking } = req.body;
     const session = sessions.get(sessionId);
     const mergedData = { ...(session?.data || {}), ...(clientSessionData || {}) };
 
@@ -138,7 +139,8 @@ app.post("/api/complete", async (req, res) => {
     const [dbResult, emailResult, crmResult] = await Promise.allSettled([
       writeBudgetSession({ sessionData: mergedData, budget }),
       sendBudgetEmail({ name: mergedData.first_name || mergedData.name, email: mergedData.email, budget, sessionData: mergedData }),
-      writeShowcaseCrmLead({ sessionData: mergedData, budget }),
+      // The CRM gets the click (fbclid, utm_*) and the visitor's own address and browser for Meta
+      writeShowcaseCrmLead({ sessionData: mergedData, budget, tracking: leadTracking(req, tracking) }),
     ]);
 
     if (crmResult.status === "rejected") console.error("CRM write failed:", crmResult.reason);
