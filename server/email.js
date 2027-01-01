@@ -146,7 +146,7 @@ function buildEmailHTML({ name, budget, sessionData: sd }) {
     <div class="cta-section" style="background:#fff;padding:32px;text-align:center;border-top:1px solid #EDE9E2;">
       <div style="font-family:Georgia,serif;font-size:18px;font-weight:700;color:#111827;margin-bottom:8px;">Ready to Get a Hard Number?</div>
       <p style="color:#6B7280;font-size:13px;line-height:1.6;margin:0 0 20px;">
-        This estimate is a starting point. Book a 15-minute call with our team and we'll walk through your site, your plan, and what it actually costs to build.
+        This estimate is a starting point. Book a free 30-minute call with Aubry Fulgham and we'll walk through your site, your plan, and what it actually costs to build.
       </p>
       <a href="https://crm.showcasebuilders.com/book/consultation"
          style="display:inline-block;background:#C5A572;color:#fff;font-size:13px;font-weight:700;padding:14px 32px;border-radius:6px;text-decoration:none;letter-spacing:0.06em;text-transform:uppercase;">
